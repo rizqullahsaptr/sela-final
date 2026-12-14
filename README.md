@@ -1,8 +1,8 @@
-# Sela 2.0.12
+# Sela — Versi Final 2.0.12
 
-Sela membantu mahasiswa menemukan tempat belajar, menyimpan pilihan, dan memasang pengingat belajar. Versi ini melanjutkan proyek UTS Mobile Programming Practicum kelas E oleh Muhammad Rizqullah Saputra (240605110102).
+Sela membantu mahasiswa menemukan tempat belajar, menyimpan pilihan, dan memasang pengingat belajar. Aplikasi ini dikembangkan oleh Muhammad Rizqullah Saputra (240605110102) untuk Praktikum Mobile Programming kelas E.
 
-Versi di branch `main` adalah versi akhir pengembangan untuk UAS. [Source pada repositori Praktikum](https://github.com/rizqullahsaptr/Mobile-Programming-Practicum/tree/main/UAS_SELA) dan [snapshot UTS](https://github.com/rizqullahsaptr/sela-uts-flutter/tree/f758d051b1f22bde10913eedf796b3fc2b2c2a35).
+Branch `main` memuat versi final. Lihat [kode sumber di repositori praktikum](https://github.com/rizqullahsaptr/Mobile-Programming-Practicum/tree/main/UAS_SELA) dan [snapshot versi awal](https://github.com/rizqullahsaptr/sela-final/tree/f758d051b1f22bde10913eedf796b3fc2b2c2a35).
 
 ## Jalankan di Android
 
@@ -21,7 +21,7 @@ flutter run
 
 Aplikasi Android menggunakan ID `com.rizqullahsaptr.sela.uas`. Tempat pribadi dan simpanan disimpan pada perangkat. Berikan izin notifikasi ketika menjadwalkan pengingat. Pada target non-Android pengingat tidak tersedia dan perubahan bertahan selama sesi aplikasi.
 
-## Demo Sela UAS 2.0.12
+## Demo Sela Versi Final
 
 1. Dari Beranda, buka daftar kawasan dan tunjukkan perubahan dua kartu unggulan dan bagian **Pilihan lainnya**. Gunakan **Lihat semua** untuk membuka Jelajah.
 2. Ketuk **Profil → Masuk → Coba akun demo**. Profil menampilkan contoh kunjungan dan satu ulasan yang ditandai sebagai contoh.
