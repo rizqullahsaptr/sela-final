@@ -1,9 +1,8 @@
 # Sumber Aset — Sela
 
-Semua foto pada aplikasi adalah **foto ilustrasi** yang dibundel secara lokal.
-Foto tersebut bukan foto tempat nyata yang disebut pada data, karena seluruh
-nama tempat, alamat, harga, dan jam operasional di `assets/data/places.json`
-adalah data fiktif untuk praktikum.
+Katalog publik UAS di `api/places.json` memuat tempat nyata, foto dari
+sumber lokasi, dan gambar perwakilan sesuai jenis tempat. Data contoh UTS di
+`assets/data/places.json` memakai foto ilustrasi yang dibundel secara lokal.
 
 ## Font
 
@@ -11,15 +10,17 @@ adalah data fiktif untuk praktikum.
 |---|---|---|---|
 | Newsreader | `assets/fonts/Newsreader.ttf` | Google Fonts (`google/fonts`, berkas variabel `Newsreader[opsz,wght].ttf`) | SIL Open Font License 1.1 |
 | Inter | `assets/fonts/Inter.ttf` | Google Fonts (`google/fonts`, berkas variabel `Inter[opsz,wght].ttf`) | SIL Open Font License 1.1 |
+| Varela Round | `assets/fonts/VarelaRound.ttf` | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/varelaround) | SIL Open Font License 1.1 |
+| Nunito Sans | `assets/fonts/NunitoSans.ttf` | [Google Fonts](https://github.com/google/fonts/tree/main/ofl/nunitosans) | SIL Open Font License 1.1 |
 
-Keduanya disertakan sebagai berkas agar aplikasi tidak mengunduh font saat
+Font aktif disertakan sebagai berkas agar aplikasi tidak mengunduh font saat
 dijalankan. Lisensi OFL mengizinkan penyertaan dalam aplikasi, termasuk
 penggunaan komersial, dengan syarat berkas lisensi tidak diubah dan nama
 cadangan font tidak dipakai untuk versi modifikasi.
 
 ## Foto
 
-Semua foto diambil dari Wikimedia Commons, dipotong tengah ke rasio 3:2 pada
+Foto Wikimedia untuk data contoh dipotong tengah ke rasio 3:2 pada
 1200 × 800 piksel, dan disimpan sebagai JPEG. Pemetaan berkas ke tempat pada
 data fiktif hanya bertujuan ilustrasi.
 
@@ -33,6 +34,7 @@ data fiktif hanya bertujuan ilustrasi.
 | `window_lounge.jpg` | Teras Baca Ijen | Edinburgh University Library Cafe | Learning Space Toolkit | CC BY-SA 2.0 |
 | `coworking_light.jpg` | Ruang Kerja Bersama Klojen | COWORKING desk overview | Vitaowen | CC BY-SA 4.0 |
 | `sunlit_library.jpg` | Perpustakaan Cahaya Tlogomas | Vassar Library Study Area | Sabatheus (Jim Mills) | CC BY-SA 4.0 |
+| `sela-banner.webp` | Banner beranda Sela UAS | Vassar Library Study Area, dikonversi dan diperkecil untuk banner | Sabatheus (Jim Mills) | CC BY-SA 4.0 |
 
 Nama pemilik dan tautan halaman berkas tercatat pada tabel di bawah ini agar
 atribusi dapat dilengkapi saat laporan disusun.
@@ -56,5 +58,35 @@ Catatan lisensi:
   dicantumkan pada dokumen ini.
 - Untuk laporan dan publikasi repository, cantumkan tabel atribusi di atas pada
   lampiran agar syarat lisensi terpenuhi.
-- Tidak ada foto yang diklaim sebagai dokumentasi tempat nyata. Semua nama
-  tempat pada aplikasi adalah fiktif.
+- Nama dan foto pada tabel aset contoh di atas digunakan untuk data UTS.
+  Katalog UAS mencantumkan sumber serta penanda foto atau ilustrasi per tempat.
+
+### Foto katalog revisi 5 Desember 2026
+
+| Aset | Foto | Pemilik | Lisensi |
+|---|---|---|---|
+| `assets/images/catalog/hamur-kayutangan.webp` | [Area dalam Kopi Hamur Mbah Ndut Kayutangan](https://commons.wikimedia.org/w/index.php?curid=158743398) | Annidafattiya | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| `assets/images/catalog/uin-area-layanan.webp` | [Area layanan Perpustakaan Pusat UIN Malang](https://commons.wikimedia.org/w/index.php?curid=128894941) | Wikimedia Indonesia | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+
+Kedua foto diperkecil dan dikonversi ke WebP. Tautan galeri menampilkan foto pada situs sumber. Empat entri yang masih menunggu koordinat tetap memakai alamat dan tautan yang tersedia.
+
+Mulai versi 1.9.0, foto daring menggunakan `photoImageUrl` dan keterangan sumber `imageCredit` di katalog REST. `photoPageUrl` mengarah ke halaman sumber atau galeri. Dua aset Creative Commons di atas tetap tersedia secara lokal. Cuplikan peta sudah dipindahkan dari area foto, sedangkan titik koordinat tetap tampil di tab Peta.
+
+### Ilustrasi katalog
+
+Versi 1.9.1 menyertakan `illustrationAsset` untuk 69 entri publik. Sela
+menampilkan ilustrasi lokal selama foto daring dimuat, saat foto itu gagal
+dimuat, atau saat sumber foto lokasi belum tersedia. Kartu dan halaman
+detail menandai gambar tersebut dengan label **Ilustrasi**.
+
+Aset `illustration-*.webp` merupakan visual sintetis yang dibuat untuk Sela
+dan memperlihatkan suasana umum sesuai jenis tempat. Aset lokal lain
+memakai ilustrasi katalog versi sebelumnya atau foto berlisensi pada tabel
+Wikimedia di atas. `cafe_window.jpg` juga dipakai untuk Circle Cafe & Resto
+dan `window_lounge.jpg` untuk Paffee Coffee sebagai ilustrasi suasana.
+
+## Peta tempat belajar
+
+`assets/images/malang_basemap.webp` dirender dari salinan ubin vektor OpenFreeMap versi `20261122_124456_pt`, zoom 12. Ruas jalan dan sungai memakai data © OpenStreetMap contributors dengan lisensi ODbL. Aset Web Mercator beresolusi 1440 × 1084 piksel dengan batas barat 112,527° BT, timur 112,735° BT, utara 7,900° LS, dan selatan 8,055° LS. Label membantu orientasi kawasan. Pin mengambil koordinat dari katalog REST dengan sumber yang tercantum pada data tempat.
+
+[OpenStreetMap dan lisensi](https://www.openstreetmap.org/copyright) · [OpenFreeMap](https://openfreemap.org/) · [OpenMapTiles](https://openmaptiles.org/).

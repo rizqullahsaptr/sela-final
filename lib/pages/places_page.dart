@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../data/place_repository.dart';
+import '../data/study_planner.dart';
 import '../models/place.dart';
 import '../theme/app_theme.dart';
 import '../widgets/filter_chips.dart';
 import '../widgets/place_card.dart';
 import '../widgets/search_field.dart';
 import 'place_detail_page.dart';
+import 'place_editor_page.dart';
 
 /// Halaman daftar tempat: pencarian, filter, pengurutan, dan hasil.
 ///
@@ -18,11 +20,25 @@ class PlacesPage extends StatefulWidget {
     required this.places,
     required this.dataNote,
     this.initialQuery = const PlaceQuery(),
+    this.embedded = false,
+    this.autofocusSearch = false,
+    this.onAreaChanged,
+    this.onCategoryChanged,
+    this.loading = false,
+    this.catalogError,
+    this.onReload,
   });
 
   final List<Place> places;
   final String dataNote;
   final PlaceQuery initialQuery;
+  final bool embedded;
+  final bool autofocusSearch;
+  final ValueChanged<String>? onAreaChanged;
+  final ValueChanged<PlaceCategoryFilter>? onCategoryChanged;
+  final bool loading;
+  final String? catalogError;
+  final VoidCallback? onReload;
 
   @override
   State<PlacesPage> createState() => _PlacesPageState();
@@ -31,14 +47,15 @@ class PlacesPage extends StatefulWidget {
 class _PlacesPageState extends State<PlacesPage> {
   late final TextEditingController _searchController;
   late PlaceQuery _query;
-  bool _filtersExpanded = true;
+  bool _filtersExpanded = false;
+  bool _reloadRequested = false;
 
   @override
   void initState() {
     super.initState();
     _query = widget.initialQuery;
     _searchController = TextEditingController(text: _query.keyword);
-    _filtersExpanded = _query.modes.isEmpty && _query.facilities.isEmpty;
+    _filtersExpanded = _query.facilities.isNotEmpty;
   }
 
   @override
@@ -52,6 +69,8 @@ class _PlacesPageState extends State<PlacesPage> {
   void _resetFilters() {
     _searchController.clear();
     _update(_query.cleared());
+    widget.onAreaChanged?.call('');
+    widget.onCategoryChanged?.call(PlaceCategoryFilter.all);
   }
 
   void _openDetail(Place place) {
@@ -65,23 +84,51 @@ class _PlacesPageState extends State<PlacesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final results = _query.apply(widget.places);
+    final planner = PlannerScope.of(context);
+    final catalog = planner.catalog(widget.places);
+    final results = _query.apply(catalog);
+    final personalCount = results
+        .where((place) => planner.personalPlace(place.id) != null)
+        .length;
+    final areas = catalogAreas(widget.places);
     final wide = MediaQuery.sizeOf(context).width >= 720;
     final padding = wide ? AppSpace.xxl : AppSpace.lg;
+    final reloadStatus = widget.loading
+        ? 'Sedang memuat katalog…'
+        : switch (widget.catalogError) {
+            final error? => 'Gagal memuat katalog. $error',
+            null when _reloadRequested =>
+              'Katalog berhasil dimuat ulang. ${widget.places.length} tempat tersedia.',
+            null => null,
+          };
 
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: 0,
+        automaticallyImplyLeading: !widget.embedded,
+        titleSpacing: widget.embedded ? padding : 0,
         title: Text(
-          'Daftar tempat',
-          style: AppText.label.copyWith(fontSize: 16),
+          widget.embedded ? 'Jelajah' : 'Daftar tempat',
+          style: widget.embedded
+              ? AppText.title
+              : AppText.label.copyWith(fontSize: 16),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Tambah tempat pribadi',
+            icon: const Icon(Icons.add_location_alt_outlined),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => PlaceEditorPage(catalog: widget.places),
+              ),
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         top: false,
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 860),
+            constraints: const BoxConstraints(maxWidth: 760),
             child: ListView(
               padding: EdgeInsets.fromLTRB(
                 padding,
@@ -92,13 +139,33 @@ class _PlacesPageState extends State<PlacesPage> {
               children: [
                 SearchField(
                   controller: _searchController,
+                  autofocus: widget.autofocusSearch,
                   hintText: 'Cari nama atau area',
+                  pill: true,
                   onChanged: (value) =>
                       _update(_query.copyWith(keyword: value)),
                   onSubmitted: (value) =>
                       _update(_query.copyWith(keyword: value)),
                 ),
                 const SizedBox(height: AppSpace.md),
+                if (areas.isNotEmpty) ...[
+                  AreaPicker(
+                    areas: areas,
+                    selected: _query.area,
+                    onSelected: (area) {
+                      _update(_query.copyWith(area: area));
+                      widget.onAreaChanged?.call(area);
+                    },
+                  ),
+                  const SizedBox(height: AppSpace.xs),
+                ],
+                PlaceCategoryChips(
+                  selected: _query.category,
+                  onSelected: (category) {
+                    _update(_query.withCategory(category));
+                    widget.onCategoryChanged?.call(category);
+                  },
+                ),
                 _FilterSummaryBar(
                   query: _query,
                   expanded: _filtersExpanded,
@@ -116,15 +183,6 @@ class _PlacesPageState extends State<PlacesPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Kebutuhan', style: AppText.caption),
-                        const SizedBox(height: AppSpace.sm),
-                        StudyModeChips(
-                          selected: _query.modes,
-                          onToggle: (mode) => _update(_query.toggledMode(mode)),
-                        ),
-                        const SizedBox(height: AppSpace.lg),
-                        Text('Fasilitas', style: AppText.caption),
-                        const SizedBox(height: AppSpace.sm),
                         FacilityChips(
                           selected: _query.facilities,
                           onToggle: (id) => _update(_query.toggledFacility(id)),
@@ -134,23 +192,59 @@ class _PlacesPageState extends State<PlacesPage> {
                   ),
                   secondChild: const SizedBox(width: double.infinity),
                 ),
-                const SizedBox(height: AppSpace.lg),
+                const SizedBox(height: AppSpace.sm),
+                if (widget.onReload case final reload?) ...[
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: TextButton.icon(
+                      onPressed: widget.loading
+                          ? null
+                          : () {
+                              setState(() => _reloadRequested = true);
+                              reload();
+                            },
+                      icon: const Icon(Icons.refresh, size: 18),
+                      label: const Text('Muat ulang katalog'),
+                    ),
+                  ),
+                  if (reloadStatus != null)
+                    Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        reloadStatus,
+                        style: AppText.bodyMuted.copyWith(
+                          color: !widget.loading && widget.catalogError != null
+                              ? Theme.of(context).colorScheme.error
+                              : null,
+                        ),
+                      ),
+                    ),
+                ],
                 _ResultHeader(
                   count: results.length,
+                  personalCount: personalCount,
                   sort: _query.sort,
                   onSortChanged: (sort) => _update(_query.copyWith(sort: sort)),
                 ),
                 const SizedBox(height: AppSpace.md),
-                if (results.isEmpty)
+                if (results.isEmpty &&
+                    !widget.loading &&
+                    widget.catalogError == null)
                   _EmptyResults(onReset: _resetFilters)
                 else
-                  _ResultsGrid(
-                    places: results,
-                    wide: wide,
-                    onOpen: _openDetail,
-                  ),
-                const SizedBox(height: AppSpace.xl),
-                DemoDataNote(note: widget.dataNote, compact: true),
+                  for (final place in results)
+                    PlaceCard(
+                      place: place,
+                      onTap: () => _openDetail(place),
+                      showReason: place.isPublished,
+                      mode: _query.modes.singleOrNull,
+                      quickSave: true,
+                    ),
+                if (widget.dataNote.isNotEmpty &&
+                    results.any(widget.places.contains)) ...[
+                  const SizedBox(height: AppSpace.xl),
+                  DemoDataNote(note: widget.dataNote, compact: true),
+                ],
               ],
             ),
           ),
@@ -175,18 +269,19 @@ class _FilterSummaryBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return OverflowBar(
+      alignment: MainAxisAlignment.spaceBetween,
+      overflowAlignment: OverflowBarAlignment.end,
       children: [
         TextButton.icon(
           onPressed: onToggleExpanded,
           icon: Icon(expanded ? Icons.tune : Icons.tune_outlined, size: 18),
           label: Text(
-            query.activeFilterCount == 0
-                ? 'Filter'
-                : 'Filter (${query.activeFilterCount})',
+            query.facilities.isEmpty
+                ? 'Fasilitas'
+                : 'Fasilitas (${query.facilities.length})',
           ),
         ),
-        const Spacer(),
         if (onReset != null)
           TextButton.icon(
             onPressed: onReset,
@@ -201,11 +296,13 @@ class _FilterSummaryBar extends StatelessWidget {
 class _ResultHeader extends StatelessWidget {
   const _ResultHeader({
     required this.count,
+    required this.personalCount,
     required this.sort,
     required this.onSortChanged,
   });
 
   final int count;
+  final int personalCount;
   final PlaceSort sort;
   final ValueChanged<PlaceSort> onSortChanged;
 
@@ -214,9 +311,22 @@ class _ResultHeader extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: Text(
-            count == 0 ? 'Tidak ada hasil' : '$count tempat ditemukan',
-            style: AppText.label,
+          child: Semantics(
+            liveRegion: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  count == 0 ? 'Tidak ada hasil' : '$count tempat ditemukan',
+                  style: AppText.label,
+                ),
+                if (personalCount > 0)
+                  Text(
+                    'Termasuk $personalCount tempat pribadi',
+                    style: AppText.caption,
+                  ),
+              ],
+            ),
           ),
         ),
         PopupMenuButton<PlaceSort>(
@@ -267,57 +377,6 @@ class _ResultHeader extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _ResultsGrid extends StatelessWidget {
-  const _ResultsGrid({
-    required this.places,
-    required this.wide,
-    required this.onOpen,
-  });
-
-  final List<Place> places;
-  final bool wide;
-  final ValueChanged<Place> onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    if (!wide) {
-      return Column(
-        children: [
-          for (final place in places) ...[
-            PlaceCard(place: place, onTap: () => onOpen(place)),
-            const SizedBox(height: AppSpace.md),
-          ],
-        ],
-      );
-    }
-
-    // Lebar besar memakai grid dua kolom dengan kartu bergambar di atas.
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 760 ? 2 : 1;
-        final gap = AppSpace.lg;
-        final itemWidth =
-            (constraints.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final place in places)
-              SizedBox(
-                width: itemWidth,
-                child: PlaceCard(
-                  place: place,
-                  layout: PlaceCardLayout.vertical,
-                  onTap: () => onOpen(place),
-                ),
-              ),
-          ],
-        );
-      },
     );
   }
 }

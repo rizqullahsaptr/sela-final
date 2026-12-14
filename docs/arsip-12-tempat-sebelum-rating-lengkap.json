@@ -1,0 +1,241 @@
+{
+  "places": [
+    {
+      "id": "malang-bakalan",
+      "name": "Coworking Bakalankrajan",
+      "area": "Bakalankrajan",
+      "address": "Kelurahan Bakalankrajan, Sukun",
+      "openingHours": null,
+      "studyModes": [
+        "fokus"
+      ],
+      "modeNotes": {
+        "fokus": "Meja, listrik, dan Wi-Fi"
+      },
+      "facilities": [
+        "wifi",
+        "stopkontak",
+        "ac"
+      ],
+      "description": "Salah satu ruang kerja bersama yang dicantumkan Pemkot Malang untuk masyarakat umum. Konfirmasi titik masuk dan jam layanan sebelum datang.",
+      "sourceUrl": "https://malangkota.go.id/2025/02/27/pemkot-sediakan-coworking-space-solusi-kerja-fleksibel-era-kekinian/",
+      "priceMin": 0,
+      "priceMax": 0,
+      "visitNote": "Tanyakan titik masuk ruang kerja dan jadwal kunjungan ke pengelola.",
+      "photoPageUrl": "https://kabarmalang.com/25885/tunjang-potensi-ekraf-pemkot-malang-sediakan-coworking-space",
+      "illustrationAsset": "assets/images/catalog/bakalan.webp"
+    },
+    {
+      "id": "malang-katalog-kopimanehae",
+      "name": "kopimanehae",
+      "area": "Bakalankrajan",
+      "address": "Jl. Kemantren 3 No. 5, Sukun, Malang",
+      "description": "Kedai kopi di Jalan Kemantren III, dekat lingkungan permukiman Sukun. Direktori kawasan mencatatnya sebagai salah satu tempat ngopi terdekat dari pusat Bakalankrajan.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://sini.id/lokasi/bakalankrajan",
+      "latitude": -8.001028,
+      "longitude": 112.61094,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-8.001028%2C112.61094",
+      "visitNote": "Kalau mau bawa laptop, tanyakan apakah ada meja yang bisa dipakai untuk duduk lebih lama.",
+      "sourceLabel": "Lihat sumber informasi",
+      "illustrationAsset": "assets/images/catalog/illustration-neighborhood-cafe.webp"
+    },
+    {
+      "id": "malang-katalog-pecel-soto-khas-pacitan",
+      "name": "Pecel & Soto Khas Pacitan",
+      "area": "Bakalankrajan",
+      "description": "Warung di sisi barat kawasan Bakalankrajan yang mencantumkan pecel dan soto sebagai sajian utama. Lokasinya bisa dipakai sebagai pilihan makan di sela belajar.",
+      "studyModes": [],
+      "facilities": [],
+      "sourceUrl": "https://www.openstreetmap.org/way/1379964444",
+      "latitude": -7.9971005,
+      "longitude": 112.6003388,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9971005%2C112.6003388",
+      "visitNote": "Ikuti pin untuk menemukan warung. Tanyakan dulu jika mau memakai meja untuk diskusi lebih lama.",
+      "sourceLabel": "Lihat data OpenStreetMap",
+      "illustrationAsset": "assets/images/catalog/illustration-pecel-soto.webp"
+    },
+    {
+      "id": "malang-katalog-pos-baca",
+      "name": "Pos Baca",
+      "area": "Bakalankrajan",
+      "description": "Pos baca di sekitar Bandulan, di utara Bakalankrajan. Peta mencatatnya sebagai titik literasi di lingkungan warga.",
+      "studyModes": [
+        "fokus"
+      ],
+      "facilities": [],
+      "sourceUrl": "https://www.openstreetmap.org/way/1370381611",
+      "latitude": -7.9853562,
+      "longitude": 112.6072245,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9853562%2C112.6072245",
+      "visitNote": "Cek jadwal buka dan siapa yang dapat memakai koleksinya sebelum datang.",
+      "sourceLabel": "Lihat data OpenStreetMap",
+      "modeNotes": {
+        "fokus": "Lokasi dapat dipertimbangkan untuk membaca. Cek jadwal buka dan siapa yang dapat memakai koleksinya sebelum datang."
+      },
+      "illustrationAsset": "assets/images/catalog/illustration-pos-baca.webp"
+    },
+    {
+      "id": "malang-katalog-cafe-jamu-tradisional-fatimah-88",
+      "name": "Cafe Jamu Tradisional Fatimah 88",
+      "area": "Buring",
+      "description": "Kedai jamu tradisional di sebelah barat kawasan Buring. Pin OpenStreetMap menandai lokasi kedai untuk pengunjung yang ingin singgah.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/11012315636",
+      "latitude": -8.0024165,
+      "longitude": 112.6307537,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-8.0024165%2C112.6307537",
+      "visitNote": "Periksa apakah kedai sedang melayani tamu makan di tempat sebelum merencanakan sesi belajar.",
+      "sourceLabel": "Lihat data OpenStreetMap",
+      "illustrationAsset": "assets/images/catalog/illustration-jamu.webp"
+    },
+    {
+      "id": "malang-katalog-surya-cafe",
+      "name": "Surya Cafe",
+      "area": "Dinoyo",
+      "description": "Kafe di Jalan Tata Surya, sekitar Dinoyo. OpenStreetMap mencatat kapasitas 25 orang.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/way/410160544",
+      "latitude": -7.9348167,
+      "longitude": 112.6076086,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9348167%2C112.6076086",
+      "visitNote": "Untuk rombongan, tanyakan dulu berapa meja yang tersedia pada jam kedatangan.",
+      "sourceLabel": "Lihat data OpenStreetMap",
+      "address": "Jl. Tata Surya, Malang",
+      "illustrationAsset": "assets/images/catalog/forebegawan.webp"
+    },
+    {
+      "id": "malang-katalog-qudsi-book-cafe",
+      "name": "Qudsi Book & Cafe",
+      "area": "Dinoyo",
+      "description": "Titik yang tercatat sebagai toko buku dan kafe di sekitar Dinoyo, di utara kampus UIN. Nama yang dipakai mengikuti penanda katalog peta.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/?mlat=-7.946293&mlon=112.608903#map=19/-7.946293/112.608903",
+      "latitude": -7.946293,
+      "longitude": 112.608903,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.946293%2C112.608903",
+      "visitNote": "Konfirmasi apakah tempat masih menerima pengunjung dan apakah koleksi bisa dibaca di lokasi.",
+      "sourceLabel": "Lihat data OpenStreetMap",
+      "illustrationAsset": "assets/images/catalog/illustration-book-cafe.webp"
+    },
+    {
+      "id": "malang-katalog-library-coffee",
+      "name": "Library Coffee",
+      "area": "Oro-oro Dowo",
+      "address": "Jl. Guntur No. 23, Oro-oro Dowo, Malang",
+      "description": "Kafe di Jalan Guntur No. 23 dengan sajian kopi dan pilihan makanan. OpenStreetMap mencatat koneksi Wi-Fi di lokasi ini.",
+      "studyModes": [],
+      "facilities": [
+        "kopi",
+        "wifi"
+      ],
+      "sourceUrl": "https://www.openstreetmap.org/node/6222278585",
+      "latitude": -7.9681487,
+      "longitude": 112.6270436,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9681487%2C112.6270436",
+      "visitNote": "Cek nama gerai dan jam terbaru di pin Jalan Guntur. Ada tempat lain di Malang yang namanya mirip.",
+      "sourceLabel": "Lihat data OpenStreetMap",
+      "illustrationAsset": "assets/images/catalog/ijen.webp"
+    },
+    {
+      "id": "malang-katalog-perpustakaan-ordo-karmel",
+      "name": "Perpustakaan Ordo Karmel",
+      "area": "Oro-oro Dowo",
+      "address": "Jl. Talang No. 3, Oro-oro Dowo, Malang",
+      "description": "Ruang baca dan perpustakaan Ordo Karmel di Jalan Talang No. 3. Koleksinya antara lain mendukung penelusuran pustaka terkait Ordo Karmel.",
+      "studyModes": [
+        "fokus"
+      ],
+      "facilities": [],
+      "sourceUrl": "https://siakad.stftws.ac.id/repositori/filepenulis/71e730ad2312474cfb8540157acffdb5-2015_Perpustakaan%20dan%20Penghayatan%20Regula.pdf#page=9",
+      "latitude": -7.9684104,
+      "longitude": 112.6197497,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9684104%2C112.6197497",
+      "visitNote": "Tanyakan izin kunjungan serta jenis koleksi yang bisa diakses sebelum datang.",
+      "locationSourceUrl": "https://www.openstreetmap.org/node/10213392424",
+      "sourceLabel": "Lihat sumber informasi",
+      "modeNotes": {
+        "fokus": "Ruang baca untuk penelusuran pustaka, dengan izin pengelola."
+      },
+      "photoImageUrl": "https://um.ac.id/wp-content/uploads/2025/06/foto-0.jpeg",
+      "photoPageUrl": "https://um.ac.id/eksplorasi-manuskrip-kuno-mahasiswa-sasindo-um-kunjungi-perpustakaan-ordo-karmel/",
+      "imageCredit": "Sumber foto: Universitas Negeri Malang",
+      "illustrationAsset": "assets/images/catalog/illustration-pos-baca.webp"
+    },
+    {
+      "id": "malang-katalog-dw-coffee-shop",
+      "name": "DW Coffee Shop",
+      "area": "Penanggungan",
+      "address": "Jl. Bogor No. 11, Malang",
+      "description": "Kedai kopi di Jalan Bogor No. 11, sekitar Penanggungan. Blog kedai dan peta mencatat alamat yang sama.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://dwcoffee-shop.blogspot.com/p/blog-page_15.html",
+      "latitude": -7.9617692,
+      "longitude": 112.6210363,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9617692%2C112.6210363",
+      "visitNote": "Cek unggahan terbaru kedai untuk jam buka dan suasana ruang sebelum memilih tempat belajar. Foto yang dirujuk adalah arsip pemetaan.",
+      "locationSourceUrl": "https://www.openstreetmap.org/node/3958582258",
+      "sourceLabel": "Lihat sumber informasi",
+      "photoPageUrl": "https://www.flickr.com/photos/139510414@N02/24196766330/",
+      "illustrationAsset": "assets/images/catalog/foresoehat.webp"
+    },
+    {
+      "id": "malang-katalog-kedai-milo-nusantara",
+      "name": "Kedai Milo Nusantara",
+      "area": "Sigura-gura",
+      "address": "Jl. Sigura-Gura V No. 8, Malang",
+      "description": "Kedai di Jalan Sigura-Gura V No. 8 yang menyajikan kreasi minuman Milo. Lokasinya berada di koridor kampus Sigura-Gura.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://siarindomedia.com/2024/08/09/lebih-dari-sekedar-milo-kedai-ini-sulap-milo-jadi-menu-yang-kreatif-dan-lezat/",
+      "latitude": -7.9570909,
+      "longitude": 112.6092425,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9570909%2C112.6092425",
+      "visitNote": "Kalau perlu tempat belajar, cek area duduk yang tersedia dan suasana kedai di jam kunjungan.",
+      "locationSourceUrl": "https://www.openstreetmap.org/node/12027024769",
+      "sourceLabel": "Lihat sumber informasi",
+      "photoImageUrl": "https://siarindomedia.com/wp-content/uploads/2024/08/3248-Kedai-Milo-Nusantara.jpg",
+      "photoPageUrl": "https://siarindomedia.com/2024/08/09/lebih-dari-sekedar-milo-kedai-ini-sulap-milo-jadi-menu-yang-kreatif-dan-lezat/",
+      "imageCredit": "Sumber foto: Siarindo Media",
+      "illustrationAsset": "assets/images/catalog/illustration-roti-bakar.webp"
+    },
+    {
+      "id": "malang-katalog-noch-coffee",
+      "name": "Noch Coffee",
+      "area": "Trunojoyo",
+      "description": "Kedai kopi satu lantai di kawasan Klojen. Liputan Otten mencatat pilihan espresso serta kudapan dan menggambarkan ruang yang relatif kecil.",
+      "studyModes": [],
+      "facilities": [
+        "kopi"
+      ],
+      "sourceUrl": "https://ottencoffee.co.id/majalah/noch-coffee-malang",
+      "latitude": -7.9752515,
+      "longitude": 112.6345537,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=-7.9752515%2C112.6345537",
+      "visitNote": "Cek lokasi dan jam terbaru sebelum berangkat. Untuk diskusi, pastikan ada meja yang cukup.",
+      "locationSourceUrl": "https://www.openstreetmap.org/node/6696660122",
+      "sourceLabel": "Lihat sumber informasi",
+      "photoPageUrl": "https://travelingyuk.com/noch-coffee/137435/",
+      "photoImageUrl": "https://petualang.travelingyuk.com/kontributor/upload/201810/IMG_9767.JPG",
+      "imageCredit": "Sumber foto: Travelingyuk",
+      "illustrationAsset": "assets/images/catalog/illustration-daylight-cafe.webp"
+    }
+  ]
+}

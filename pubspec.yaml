@@ -1,8 +1,8 @@
 name: sela
-description: "Sela — aplikasi pencarian tempat belajar untuk mahasiswa (UTS Mobile Programming)."
+description: "Sela — pencarian tempat belajar dan pengingat sesi (UAS Mobile Programming Practicum)."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 2.0.12+27
 
 environment:
   sdk: ^3.13.1
@@ -10,8 +10,11 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   cupertino_icons: ^1.0.8
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:
@@ -25,13 +28,18 @@ flutter:
   assets:
     - assets/data/places.json
     - assets/images/
+    - assets/images/catalog/
+    - assets/fonts/OFL-VarelaRound.txt
+    - assets/fonts/OFL-NunitoSans.txt
 
-  # Newsreader (display/serif) dan Inter (teks/antarmuka), keduanya SIL OFL 1.1.
-  # Berkas variabel dipakai apa adanya agar tidak ada unduhan font saat aplikasi dibuka.
+  # Font SIL OFL dibundel agar tetap tersedia saat perangkat offline.
   fonts:
     - family: Newsreader
       fonts:
         - asset: assets/fonts/Newsreader.ttf
-    - family: Inter
+    - family: Varela Round
       fonts:
-        - asset: assets/fonts/Inter.ttf
+        - asset: assets/fonts/VarelaRound.ttf
+    - family: Nunito Sans
+      fonts:
+        - asset: assets/fonts/NunitoSans.ttf

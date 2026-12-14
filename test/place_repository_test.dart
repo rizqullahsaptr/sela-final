@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:sela/data/place_repository.dart';
 import 'package:sela/models/facility.dart';
 import 'package:sela/models/place.dart';
@@ -52,6 +54,82 @@ Place _place({
 }
 
 void main() {
+  group('Katalog REST', () {
+    test(
+      'memuat ulang data server dan menampilkan biaya yang belum tersedia',
+      () async {
+        var hours = '08.00–16.00';
+        final repo = PlaceRepository(
+          apiBaseUrl: 'http://localhost:8732',
+          client: MockClient((request) async {
+            expect(request.method, 'GET');
+            expect(request.url.path, '/places');
+            return http.Response(
+              jsonEncode({
+                'places': [
+                  {
+                    'id': 'malang-uji',
+                    'name': 'Tempat Uji',
+                    'area': 'Dinoyo',
+                    'sourceUrl': 'https://example.com/',
+                    'openingHours': hours,
+                    'priceMin': null,
+                    'priceMax': null,
+                  },
+                ],
+              }),
+              200,
+              headers: {'content-type': 'application/json; charset=utf-8'},
+            );
+          }),
+        );
+        final first = (await repo.load()).places.single;
+        expect(first.openingHours, '08.00–16.00');
+        expect(first.priceLabel, 'Biaya belum tersedia');
+        hours = '09.00–16.00';
+        expect((await repo.load()).places.single.openingHours, hours);
+      },
+    );
+
+    test('membedakan katalog kosong dan kegagalan HTTP', () async {
+      const url = 'http://localhost:8732';
+      final empty = PlaceRepository(
+        apiBaseUrl: url,
+        client: MockClient((_) async => http.Response('{"places":[]}', 200)),
+      );
+      expect((await empty.load()).places, isEmpty);
+      final unavailable = PlaceRepository(
+        apiBaseUrl: url,
+        client: MockClient((_) async => http.Response('{}', 503)),
+      );
+      await expectLater(unavailable.load(), throwsA(isA<PlaceDataException>()));
+    });
+
+    test(
+      'menolak ID yang sama agar simpanan menunjuk ke tempat yang tepat',
+      () async {
+        final entry = {
+          'id': 'malang-uji',
+          'name': 'Tempat Uji',
+          'area': 'Dinoyo',
+          'sourceUrl': 'https://example.com/',
+        };
+        final repo = PlaceRepository(
+          apiBaseUrl: 'http://localhost:8732',
+          client: MockClient(
+            (_) async => http.Response(
+              jsonEncode({
+                'places': [entry, entry],
+              }),
+              200,
+            ),
+          ),
+        );
+        await expectLater(repo.load(), throwsA(isA<PlaceDataException>()));
+      },
+    );
+  });
+
   group('PlaceRepository', () {
     test('membaca JSON dan mengubahnya menjadi Place', () async {
       final payload = jsonEncode({

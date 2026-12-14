@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Kebutuhan belajar yang dipakai sebagai filter suasana.
 enum StudyMode {
-  focus('fokus', 'Fokus sendiri', Icons.person_outline),
+  focus('fokus', 'Nugas mandiri', Icons.person_outline),
   group('diskusi', 'Diskusi kelompok', Icons.groups_outlined);
 
   const StudyMode(this.jsonValue, this.label, this.icon);

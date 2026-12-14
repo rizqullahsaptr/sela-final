@@ -46,3 +46,10 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+/api/.sela-data/
+
+# Local Android artifacts and signing configuration
+/APK_HASIL/
+.env
+*.jks
+*.keystore

@@ -1,18 +1,26 @@
 import 'package:flutter/material.dart';
 
-/// Palet Sela: kertas krem hangat, teks arang, dan satu aksen hijau tua.
+/// Palet Sela: dasar putih, teks arang, dan aksen terakota.
 /// Semua warna dipilih agar kontras teks tetap di atas 4.5:1 pada latar terang.
 abstract final class AppColors {
-  static const background = Color(0xFFFAF7F0);
+  static const background = Color(0xFFFFFBF7);
   static const surface = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF23201C);
-  static const inkMuted = Color(0xFF6B645C);
-  static const primary = Color(0xFF1E4B3D);
-  static const primaryPressed = Color(0xFF17392F);
-  static const primarySoft = Color(0xFFE7EFE9);
-  static const border = Color(0xFFE4DED2);
-  static const borderStrong = Color(0xFFCFC6B6);
-  static const imageFallback = Color(0xFFE9E3D6);
+  static const ink = Color(0xFF31241F);
+  static const inkMuted = Color(0xFF6C5348);
+  static const primary = Color(0xFF873F2D);
+  static const primaryPressed = Color(0xFF702E1F);
+  static const primarySoft = Color(0xFFF6E4DB);
+  static const header = background;
+  static const headerRule = Color(0xFFA15443);
+  static const headerControl = primarySoft;
+  static const warmBorder = Color(0xFFE5CEC1);
+  static const warmSurface = Color(0xFFFBF6F2);
+  static const warmDivider = Color(0xFFDFD5CE);
+  static const border = warmBorder;
+  static const borderStrong = Color(0xFF927C74);
+  static const imageFallback = Color(0xFFF2EFEA);
+  static const dock = Color(0xFF3A2922);
+  static const dockActive = Color(0xFF5A4034);
 }
 
 /// Skala jarak kelipatan 4 dengan kelipatan 8 untuk sebagian besar tata letak.
@@ -27,15 +35,24 @@ abstract final class AppSpace {
 }
 
 abstract final class AppRadius {
-  static const double card = 14;
-  static const double input = 12;
+  static const double card = 20;
+  static const double input = 15;
   static const double pill = 999;
 }
 
-/// Dua keluarga font: Newsreader untuk judul, Inter untuk teks antarmuka.
+/// Varela Round untuk judul, Nunito Sans untuk isi, Newsreader untuk wordmark.
 abstract final class AppText {
-  static const display = 'Newsreader';
-  static const body = 'Inter';
+  static const display = 'Varela Round';
+  static const body = 'Nunito Sans';
+
+  static const wordmark = TextStyle(
+    fontFamily: 'Newsreader',
+    fontSize: 30,
+    height: 1,
+    fontWeight: FontWeight.w600,
+    letterSpacing: -1.5,
+    color: AppColors.primary,
+  );
 
   static const title = TextStyle(
     fontFamily: display,
@@ -174,14 +191,21 @@ ThemeData buildSelaTheme() {
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: AppSpace.xl),
         textStyle: AppText.label.copyWith(color: Colors.white),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.input),
-        ),
+        shape: const StadiumBorder(),
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: AppColors.primary,
+        textStyle: AppText.label,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.primary,
+        side: const BorderSide(color: AppColors.warmBorder),
+        minimumSize: const Size(44, 44),
+        shape: const StadiumBorder(),
         textStyle: AppText.label,
       ),
     ),

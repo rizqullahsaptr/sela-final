@@ -1,7 +1,105 @@
 import 'package:flutter/material.dart';
 
+import '../data/place_repository.dart';
 import '../models/facility.dart';
 import '../theme/app_theme.dart';
+
+class AreaPicker extends StatelessWidget {
+  const AreaPicker({
+    super.key,
+    required this.areas,
+    required this.selected,
+    required this.onSelected,
+    this.allLabel = 'Semua kawasan',
+    this.compact = false,
+  });
+
+  final List<String> areas;
+  final String selected;
+  final ValueChanged<String> onSelected;
+  final String allLabel;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    return PopupMenuButton<String>(
+      tooltip: 'Pilih kawasan',
+      initialValue: selected,
+      position: PopupMenuPosition.under,
+      color: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+      ),
+      constraints: const BoxConstraints(minWidth: 148, maxWidth: 200),
+      onSelected: onSelected,
+      itemBuilder: (context) => [
+        for (final area in ['', ...areas])
+          PopupMenuItem(
+            value: area,
+            child: Semantics(
+              selected: selected == area,
+              child: Row(
+                children: [
+                  Icon(
+                    selected == area ? Icons.circle : Icons.circle_outlined,
+                    size: 9,
+                    color: AppColors.primary,
+                  ),
+                  const SizedBox(width: AppSpace.sm),
+                  Expanded(child: Text(area.isEmpty ? 'Semua kawasan' : area)),
+                ],
+              ),
+            ),
+          ),
+      ],
+      child: Container(
+        constraints: BoxConstraints(
+          minHeight: 48,
+          maxWidth: compact ? 120 : double.infinity,
+        ),
+        padding: EdgeInsets.symmetric(
+          horizontal: compact ? AppSpace.sm : AppSpace.md,
+          vertical: AppSpace.sm,
+        ),
+        decoration: BoxDecoration(
+          color: compact ? AppColors.headerControl : AppColors.surface,
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          border: Border.all(
+            color: compact ? AppColors.primarySoft : AppColors.warmBorder,
+          ),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.place_outlined,
+              size: compact ? 15 : 18,
+              color: AppColors.primary,
+            ),
+            SizedBox(width: compact ? AppSpace.xs : AppSpace.sm),
+            Flexible(
+              child: Text(
+                selected.isEmpty ? allLabel : selected,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.label.copyWith(
+                  color: AppColors.primary,
+                  fontSize: compact ? 12 : null,
+                ),
+              ),
+            ),
+            SizedBox(width: compact ? AppSpace.xs : AppSpace.sm),
+            Icon(
+              Icons.expand_more,
+              size: compact ? 15 : 18,
+              color: AppColors.primary,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// Baris chip untuk memilih suasana belajar.
 class StudyModeChips extends StatelessWidget {
@@ -9,16 +107,10 @@ class StudyModeChips extends StatelessWidget {
     super.key,
     required this.selected,
     required this.onToggle,
-    this.includeAll = false,
-    this.allSelected = true,
-    this.onSelectAll,
   });
 
   final Set<StudyMode> selected;
   final ValueChanged<StudyMode> onToggle;
-  final bool includeAll;
-  final bool allSelected;
-  final VoidCallback? onSelectAll;
 
   @override
   Widget build(BuildContext context) {
@@ -26,13 +118,6 @@ class StudyModeChips extends StatelessWidget {
       spacing: AppSpace.sm,
       runSpacing: AppSpace.sm,
       children: [
-        if (includeAll)
-          _Chip(
-            label: 'Semua',
-            icon: Icons.apps_outlined,
-            selected: allSelected,
-            onTap: onSelectAll,
-          ),
         for (final mode in StudyMode.values)
           _Chip(
             label: mode.label,
@@ -84,7 +169,7 @@ class _Chip extends StatelessWidget {
   });
 
   final String label;
-  final IconData icon;
+  final IconData? icon;
   final bool selected;
   final VoidCallback? onTap;
 
@@ -104,23 +189,28 @@ class _Chip extends StatelessWidget {
         child: InkWell(
           customBorder: const StadiumBorder(),
           onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpace.lg,
-              vertical: 10,
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 16, color: foreground),
-                const SizedBox(width: AppSpace.sm),
-                Flexible(
-                  child: Text(
-                    label,
-                    style: AppText.label.copyWith(color: foreground),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpace.lg,
+                vertical: 10,
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon case final symbol?) ...[
+                    Icon(symbol, size: 16, color: foreground),
+                    const SizedBox(width: AppSpace.sm),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: AppText.label.copyWith(color: foreground),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -192,7 +282,7 @@ class DataErrorView extends StatelessWidget {
               ),
               const SizedBox(height: AppSpace.lg),
               Text(
-                'Data belum bisa dimuat',
+                'Katalog belum bisa dimuat',
                 style: AppText.sectionTitle,
                 textAlign: TextAlign.center,
               ),
@@ -208,6 +298,49 @@ class DataErrorView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class PlaceCategoryChips extends StatelessWidget {
+  const PlaceCategoryChips({
+    super.key,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final PlaceCategoryFilter selected;
+  final ValueChanged<PlaceCategoryFilter> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 7,
+      runSpacing: 4,
+      children: [
+        for (final filter in PlaceCategoryFilter.values)
+          Semantics(
+            selected: selected == filter,
+            child: TextButton(
+              onPressed: () => onSelected(filter),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                minimumSize: const Size(44, 44),
+                foregroundColor: selected == filter
+                    ? Colors.white
+                    : AppColors.primary,
+                backgroundColor: selected == filter
+                    ? AppColors.primary
+                    : AppColors.primarySoft,
+                shape: const StadiumBorder(),
+                textStyle: AppText.caption.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              child: Text(filter.label),
+            ),
+          ),
+      ],
     );
   }
 }

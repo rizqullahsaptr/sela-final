@@ -11,6 +11,7 @@ class SearchField extends StatelessWidget {
     this.onChanged,
     this.hintText = 'Cari nama atau area',
     this.autofocus = false,
+    this.pill = false,
   });
 
   final TextEditingController controller;
@@ -18,6 +19,7 @@ class SearchField extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final String hintText;
   final bool autofocus;
+  final bool pill;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,21 @@ class SearchField extends StatelessWidget {
           style: AppText.bodyText,
           decoration: InputDecoration(
             hintText: hintText,
+            enabledBorder: pill
+                ? OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderSide: const BorderSide(color: AppColors.warmBorder),
+                  )
+                : null,
+            focusedBorder: pill
+                ? OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    borderSide: const BorderSide(
+                      color: AppColors.primary,
+                      width: 1.6,
+                    ),
+                  )
+                : null,
             prefixIcon: const Icon(
               Icons.search,
               color: AppColors.inkMuted,
