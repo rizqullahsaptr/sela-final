@@ -1,40 +1,85 @@
-# Sela — Versi Final 2.0.12
+# Sela
 
-Sela membantu mahasiswa menemukan tempat belajar, menyimpan pilihan, dan memasang pengingat belajar. Aplikasi ini dikembangkan oleh Muhammad Rizqullah Saputra (240605110102) untuk Praktikum Mobile Programming kelas E.
+**Aplikasi Android untuk mencari tempat belajar di Malang** · Versi 2.0.12+27
 
-Branch `main` memuat versi final. Lihat [kode sumber di repositori praktikum](https://github.com/rizqullahsaptr/Mobile-Programming-Practicum/tree/main/UAS_SELA) dan [snapshot versi awal](https://github.com/rizqullahsaptr/sela-final/tree/f758d051b1f22bde10913eedf796b3fc2b2c2a35).
+Mau belajar sendiri atau diskusi kelompok? Pilih kawasan dan kegiatan, bandingkan fasilitas, lalu atur pengingat langsung dari halaman tempat pilihanmu.
 
-## Jalankan di Android
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/screens/sela-phone.jpg">
+  <img width="100%" src="docs/screens/sela-showcase.jpg" alt="Sela di Android. Beranda, detail EJSC Co-Working Space, dan kalender pengingat belajar.">
+</picture>
 
-Dari folder proyek, jalankan `node api/server.mjs --progress4` pada terminal terpisah. Server memakai Node.js 24 dan mendengarkan di `127.0.0.1:8733`. Emulator Android mengakses server melalui `10.0.2.2:8733`.
+**Lihat layar asli**
 
-Launcher `Mulai-Sela-UAS.cmd` dapat membuka emulator dan memasang APK apabila file `APK_HASIL/Sela_UAS_Rating_Lengkap_Debug.apk` tersedia secara lokal. Untuk menjalankan langsung dari source, gunakan langkah Flutter di bawah.
+[Beranda](docs/bukti-progres-4/15-beranda-siap-demo.png) · [Detail](docs/bukti-progres-4/12-detail.png) · [Pengingat](docs/bukti-progres-4/13-pemilih-jadwal.png)
 
-Katalog memuat 69 tempat di 13 kawasan Malang melalui `GET /places`. Setiap kawasan memiliki 5–6 entri dan seluruh 69 tempat mempunyai titik pada peta serta rating dan jumlah ulasan bersumber. Setiap detail memiliki deskripsi dan catatan kunjungan, dengan biaya, jam, serta rating apabila datanya tersedia. Kartu dan detail menampilkan foto yang tersedia dari aset lokal atau langsung dari situs sumber. Lihat [catatan perubahan, demo, dan cakupan foto](docs/PROGRES_DETAIL_KATALOG.md).
+## Coba satu sesi belajar
 
-Buka folder repositori ini di Android Studio, pilih Medium Phone, lalu jalankan `lib/main.dart`. Perintah terminal berikut dijalankan dari folder yang sama.
+1. Di **Beranda**, pilih kawasan atau cari tempat lewat **Jelajah**. Gunakan filter **Nugas mandiri** atau **Diskusi kelompok**.
+2. Buka **Peta** untuk membandingkan lokasi. Ketuk tempat pilihanmu untuk melihat fasilitas, catatan kunjungan, serta biaya dan jam buka jika tersedia.
+3. Simpan tempat dengan ikon penanda. Di halaman detail, pilih **Atur pengingat**, tentukan tanggal dan jam mendatang, lalu izinkan notifikasi Android.
+4. Setelah berkunjung, pilih **Sudah berkunjung**. Buka **Profil → Riwayat kunjungan** untuk menulis atau mengedit ulasan.
+
+Untuk mencoba fitur akun tanpa mendaftar, buka **Profil → Masuk → Coba akun demo**. Riwayat dan ulasan awal pada akun ini berisi data contoh.
+
+## Menjalankan aplikasi
+
+Siapkan Flutter dengan Dart yang memenuhi `^3.13.1`, Node.js 24, serta Android SDK dan emulator Android yang sudah aktif. Petunjuk ini memakai mode debug.
+
+**1. Unduh proyek dan pasang dependensi Flutter.**
 
 ```sh
+git clone https://github.com/rizqullahsaptr/sela-final.git
+cd sela-final
 flutter pub get
+```
+
+**2. Jalankan API di terminal pertama.**
+
+```sh
+node api/server.mjs --progress4
+```
+
+Biarkan terminal ini terbuka. Buka [katalog lokal](http://127.0.0.1:8733/places) dari komputer. Respons JSON berisi array `places`. Opsi `--progress4` mengaktifkan rute akun dan memilih port 8733.
+
+**3. Buka terminal kedua di folder `sela-final`.**
+
+```sh
+flutter devices
 flutter run
 ```
 
-Aplikasi Android menggunakan ID `com.rizqullahsaptr.sela.uas`. Tempat pribadi dan simpanan disimpan pada perangkat. Berikan izin notifikasi ketika menjadwalkan pengingat. Pada target non-Android pengingat tidak tersedia dan perubahan bertahan selama sesi aplikasi.
+Pilih emulator Android jika ada beberapa perangkat. Dalam mode debug, [lib/main.dart](lib/main.dart) memakai `http://10.0.2.2:8733` agar emulator bisa menjangkau API di komputer.
 
-## Demo Sela Versi Final
+<details>
+<summary>Jika katalog tidak muncul atau pengingat tidak berbunyi</summary>
 
-1. Dari Beranda, buka daftar kawasan dan tunjukkan perubahan dua kartu unggulan dan bagian **Pilihan lainnya**. Gunakan **Lihat semua** untuk membuka Jelajah.
-2. Ketuk **Profil → Masuk → Coba akun demo**. Profil menampilkan contoh kunjungan dan satu ulasan yang ditandai sebagai contoh.
-3. Buka detail tempat lain dan pilih **Sudah berkunjung**. Buka **Profil → Riwayat kunjungan → Tulis ulasan**, pilih bintang dan tulis ulasan. Setelah menyimpan, gunakan **Edit ulasan** untuk memperbarui bintang dan teks pada entri yang sama.
-4. Tunjukkan **Tersimpan**, **Peta**, dan **Pengingat** dari dock bawah. Untuk menguji notifikasi, buat jadwal dari detail tempat yang waktunya masih akan datang.
+- Pastikan API berjalan dengan `--progress4`. Tanpa opsi ini, port bawaan berubah menjadi 8732 dan rute akun tidak aktif.
+- Untuk HP Android yang terhubung lewat USB debugging, jalankan `adb reverse tcp:8733 tcp:8733`, lalu `flutter run --dart-define=SELA_API_BASE_URL=http://127.0.0.1:8733` dengan HP sebagai target.
+- Pilih waktu yang belum lewat dan periksa izin notifikasi Sela. Pengingat lokal hanya tersedia di Android.
 
-Akun, riwayat, dan ulasan disimpan per akun pada SQLite lokal di `api/.sela-data`. Sumber katalog publik tetap `GET /places`. Akun demo dibuat khusus untuk sesi demonstrasi.
+</details>
 
-Lihat [progres dan alur demo](docs/PROGRES_UAS.md) dan [sumber aset foto](docs/ASSET_SOURCES.md).
-# Pencarian foto tempat pribadi
+## Arsitektur dan data
 
-Di Jelajah, buka **Tambah tempat pribadi**, isi nama dan kawasan, lalu pilih jenis tempat. **Cari foto tempat** mencari di Wikimedia Commons. Jika hasilnya cocok, foto tampil dengan kredit dan lisensi, dan tautannya ikut disimpan. Jika foto tidak ditemukan, Sela memakai ilustrasi sesuai jenis tempat.
+- [**Antarmuka Flutter**](lib/pages/) menampilkan katalog, peta, detail tempat, dan profil.
+- [**PlaceRepository**](lib/data/place_repository.dart) mengambil katalog dari API. Jika URL API tidak dikonfigurasi, aplikasi membaca aset bawaan.
+- [**Server Node.js**](api/server.mjs) melayani permintaan `GET /places` dari katalog JSON dan meneruskan permintaan akun.
+- [**Modul akun**](api/accounts.mjs) menyimpan akun, sesi, riwayat kunjungan, dan ulasan di SQLite pada komputer yang menjalankan API.
+- [**StudyPlanner**](lib/data/study_planner.dart) mengelola tempat pribadi, daftar tersimpan, dan pengingat di perangkat.
 
-Pencarian baru tidak memerlukan akun atau API key. Perpustakaan Pusat UIN Malang di Dinoyo punya tautan foto Commons yang sudah dicocokkan dalam katalog. Untuk tempat lain, Sela hanya menerima hasil yang nama dan kawasannya cocok serta lisensinya mendukung penggunaan ulang.
+**Cakupan katalog.** Versi ini memuat 69 tempat di 13 kawasan. Rating dan jumlah ulasan mengikuti tanggal pencatatan sumber. Periksa kembali jam buka dan biaya sebelum berangkat. [Audit pin dan rating](docs/AUDIT_PIN_DAN_RATING.md) · [Sumber foto dan ilustrasi](docs/ASSET_SOURCES.md)
 
-[Audit rating dan titik katalog](docs/AUDIT_PIN_DAN_RATING.md)
+**Tempat pribadi.** Di **Jelajah → Tambah tempat pribadi**, pengguna dapat mencari foto dari Wikimedia Commons. Jika tidak ada hasil yang sesuai, aplikasi memakai ilustrasi berdasarkan jenis tempat.
+
+## Pengujian
+
+```sh
+flutter test
+```
+
+[Paket pengujian](test/) mencakup pembacaan katalog, peta, daftar tersimpan, dan tata letak layar sempit. Untuk memeriksa notifikasi di Android, jadwalkan pengingat beberapa menit ke depan lalu pindahkan aplikasi ke latar belakang.
+
+## Tentang proyek
+
+Dikembangkan oleh [Muhammad Rizqullah Saputra](https://github.com/rizqullahsaptr) untuk Praktikum Mobile Programming. [Versi awal](https://github.com/rizqullahsaptr/sela-final/tree/f758d051b1f22bde10913eedf796b3fc2b2c2a35) · [Catatan pengembangan](docs/PROGRES_UAS.md) · [Repositori praktikum](https://github.com/rizqullahsaptr/Mobile-Programming-Practicum)
